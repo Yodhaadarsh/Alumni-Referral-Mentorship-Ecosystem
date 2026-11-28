@@ -1,7 +1,8 @@
 
 import axios from 'axios';
 
-export const API = import.meta.env.VITE_API_URL;
+export const API = import.meta.env.VITE_API_URL ||
+  'https://alumni-referral-mentorship-ecosystem-2.onrender.com';
 
 export const tokenStore = {
   get: () => localStorage.getItem('token'),
