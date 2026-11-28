@@ -1,13 +1,13 @@
 
 import axios from 'axios';
 
+export const API = import.meta.env.VITE_API_URL;
+
 export const tokenStore = {
   get: () => localStorage.getItem('token'),
   set: (token) => localStorage.setItem('token', token),
   clear: () => localStorage.removeItem('token')
 };
-
-export const API = import.meta.env.VITE_API_URL;
 
 export const api = axios.create({
   baseURL: `${API}/api`
