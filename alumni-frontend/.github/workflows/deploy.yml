@@ -37,4 +37,4 @@ jobs:
   working-directory: alumni-frontend
   run: npm run build
   env:
-    VITE_API_URL: https://alumni-referral-mentorship-ecosystem-1.onrender.com
+    VITE_API_URL: https://alumni-referral-mentorship-ecosystem-2.onrender.com
