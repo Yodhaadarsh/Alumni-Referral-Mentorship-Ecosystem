@@ -17,6 +17,7 @@ export default function Requests({ user }) {
       <PageHead title="Mentorship" sub={alumni ? 'Students who asked for your guidance. Accept a request to pick a time and create a Google Meet link.' : 'Your requests to alumni and the sessions they scheduled.'} />
       {list && !list.length && <Empty>{alumni ? 'No requests yet. Students will appear here when they ask for your guidance.' : <>You have not asked anyone yet. <Link to="/">Find a mentor</Link> and send your first request.</>}</Empty>}
       <ul className="rows">{(list || []).map(r => { const who = alumni ? r.student : r.alumni; return (
+        if (!who) return null;
         <li key={r._id}>
           <Avatar name={who.name} />
           <div className="grow">
