@@ -1,4 +1,4 @@
-# Alumni Referral & Mentorship Ecosystem (PT396): full project
+# Alumni Referral & Mentorship Ecosystem (PT396)
 
 React (Vite) + Node/Express + MongoDB + Socket.io. Firebase notifications and Google Meet links are optional add-ons.
 
@@ -90,7 +90,7 @@ GET /api/chat/:room (+ Socket.io events join, message; video call events call:jo
 
 3. On GitHub open Settings, then Pages, and set Source to **GitHub Actions**.
 4. Open the Actions tab and wait for "Deploy demo site to GitHub Pages" to turn green.
-5. The demo site is at https://YOUR_USERNAME.github.io/alumni-ecosystem/
+5. The demo site is at [(https://yodhaadarsh.github.io/Alumni-Referral-Mentorship-Ecosystem)]
 
 The included `.gitignore` keeps `server/.env` (secrets) and `server/data` (database files) out of GitHub.
 After cloning on another computer: copy `server/.env.example` to `server/.env`, then follow "Run it" above.
