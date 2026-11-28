@@ -1,7 +1,28 @@
-// Frontend-only demo: "api" is an in-browser mock (data kept in localStorage), no server needed.
-import { mockApi } from './mockApi';
-export const api = mockApi;
+
+import axios from 'axios';
+
+export const tokenStore = {
+  get: () => localStorage.getItem('token'),
+  set: (token) => localStorage.setItem('token', token),
+  clear: () => localStorage.removeItem('token')
+};
+
+export const API = import.meta.env.VITE_API_URL;
+
+export const api = axios.create({
+  baseURL: `${API}/api`
+});
+
+api.interceptors.request.use((config) => {
+  const token = tokenStore.get();
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
+
 export const roomId = (a, b) => [a, b].sort().join('_');
-export const DEMO = true; // frontend-only build: shows one-click demo accounts on the login page
-// Demo login is kept per browser tab, so two tabs can be two different people (needed to try a video call on one computer).
-export const tokenStore = { get: () => sessionStorage.getItem('token'), set: t => sessionStorage.setItem('token', t), clear: () => sessionStorage.removeItem('token') };
+
+export const DEMO = false;
