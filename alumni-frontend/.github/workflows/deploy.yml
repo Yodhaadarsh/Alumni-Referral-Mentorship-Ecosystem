@@ -33,3 +33,8 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+-  name: Build frontend
+  working-directory: alumni-frontend
+  run: npm run build
+  env:
+    VITE_API_URL: https://alumni-referral-mentorship-ecosystem-1.onrender.com
